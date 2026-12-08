@@ -249,6 +249,36 @@ function enhanceArticleList(table) {
   table.prepend(pager.cloneNode(true));
 }
 
+// Search results (search.php) are not in a table like the other lists: each one
+// is a run of loose nodes in #body, from its a.title to its font.small_notes,
+// with the "Novšie / Staršie správy" links in a table after the last one. A copy
+// in the archive's markup goes before the first result, so enhanceArticleList
+// makes it a list with date tiles and pagers; designs hide the originals while
+// the copy is there. The empty form and a search without results have no
+// a.title in #body.
+function addSearchList(firstTitle) {
+  const table = el('table', 'bdsl-search');
+  const tbody = document.createElement('tbody');
+  table.append(tbody);
+  // The breaks between one result's comments and the next title are left out.
+  let cell = null;
+  for (let node = firstTitle; node.tagName !== 'TABLE'; node = node.nextSibling) {
+    if (node.matches?.('a.title')) {
+      cell = document.createElement('td');
+      cell.colSpan = 2;
+      tbody.append(document.createElement('tr'));
+      tbody.lastChild.append(cell);
+    }
+    cell?.append(node.cloneNode(true));
+    if (node.matches?.('font.small_notes')) {
+      cell = null;
+    }
+  }
+  const pagerRow = firstTitle.parentElement.querySelector(':scope > a.title ~ table tr');
+  tbody.append(pagerRow.cloneNode(true));
+  firstTitle.before(table);
+}
+
 // Logged out, the top bar says "neprihlásený" in plain text, and only the small
 // icon after it links to the login page. A copy of both as one link goes next to
 // them, with a "Prihlásiť sa" label for designs that show a button instead.
@@ -363,6 +393,10 @@ function enhance() {
   document.querySelectorAll('#body.bdsl-tool > #article_menu').forEach(addLatestAfterTool);
   comments = [...document.querySelectorAll('div[id^="fh_"]')].map(enhanceComment);
   document.querySelectorAll('#news_box').forEach(addNewsList);
+  const searchResult = document.querySelector('#body > a.title');
+  if (searchResult) {
+    addSearchList(searchResult);
+  }
   document.querySelectorAll('#body > table:has(a.title)').forEach(enhanceArticleList);
   document.querySelectorAll('#body font.box_title').forEach(addPlainBoxTitle);
   document.querySelectorAll('#title_bar a[href="/user.php?action=login"]').forEach(addLoginLink);

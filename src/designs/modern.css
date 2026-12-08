@@ -1122,6 +1122,12 @@ html.bdsl-design-modern {
     text-decoration: none !important;
   }
 
+  /* Search results: the line with the searched words, then the list (a copy
+     content.js makes in the archive's markup) right below it. */
+  #body > a[href="search.php"] ~ br {
+    display: none;
+  }
+
   /* "Novšie / Staršie články" ("správy" in the news archive): buttons copied by
      content.js below the list, and above it in the archives. */
   .bdsl-pager {

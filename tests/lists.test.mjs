@@ -176,3 +176,60 @@ test('list items without a thumbnail get a tile with their day and month in Mode
   });
   assert.equal(archiveTiles, 0, 'every article in the archive fixture has a thumbnail');
 });
+
+test('search results are the same list in both designs, in place of the loose results', async () => {
+  const state = {};
+  for (const design of ['modern', 'minimal']) {
+    await setSettings(browser, id, { design });
+    const page = await openFixture(browser, 'search');
+    state[design] = await page.evaluate(() => {
+      const list = document.querySelector('#body > table.bdsl-search');
+      const items = [...list.querySelectorAll('td:has(> a.title)')];
+      const visible = (selector) => [...document.querySelectorAll(selector)].filter((node) => node.checkVisibility()).length;
+      return {
+        isList: list.classList.contains('bdsl-list') && list.checkVisibility(),
+        items: items.length,
+        sameTitles: JSON.stringify(items.map((item) => item.querySelector('a.title').href))
+          === JSON.stringify([...document.querySelectorAll('#body > a.title')].map((title) => title.href)),
+        dates: items.every((item) => /^\d\d\.\d\d\.\d{4}, DSL\.sk$/.test([...item.querySelectorAll(':scope > font.article_perex')].at(-1).textContent)),
+        comments: items.every((item) => item.querySelector(':scope > font.small_notes > a')),
+        loose: visible('#body > :is(a.title, font.article_perex, font.small_notes)'),
+        sitePager: visible('#body > table:not(.bdsl-search) a'),
+        pagers: [...document.querySelectorAll('.bdsl-pager')].filter((pager) => pager.checkVisibility()).map((pager) =>
+          [...pager.children].map((link) => `${link.textContent} -> ${link.getAttribute('href')}`),
+        ),
+      };
+    });
+    await page.close();
+  }
+
+  const links = [
+    'Novšie správy -> search.php?action=search&keyword=optika&page=29419',
+    'Staršie správy -> search.php?action=search&keyword=optika&page=21025',
+  ];
+  const list = { isList: true, items: 10, sameTitles: true, dates: true, comments: true, loose: 0, sitePager: 0, pagers: [links, links] };
+  assert.deepEqual(state, { modern: list, minimal: list });
+});
+
+test('in Moderný the search results start right below the searched words', async () => {
+  await setSettings(browser, id, { design: 'modern' });
+  const page = await openFixture(browser, 'search');
+
+  const gap = await page.evaluate(() =>
+    document.querySelector('#body > table.bdsl-search').getBoundingClientRect().top
+      - document.querySelector('#body > a[href="search.php"]').getBoundingClientRect().bottom,
+  );
+
+  assert.ok(gap < 48, `the list starts ${gap}px below the searched words`);
+  await page.close();
+});
+
+test('a search without results is left as the site has it', async () => {
+  await setSettings(browser, id, { design: 'modern' });
+  const page = await openFixture(browser, 'searchEmpty');
+
+  const added = await page.$$eval('.bdsl-search, .bdsl-pager', (nodes) => nodes.length);
+
+  assert.equal(added, 0);
+  await page.close();
+});

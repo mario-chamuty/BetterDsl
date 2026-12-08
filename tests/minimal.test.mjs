@@ -9,8 +9,9 @@
 // and these pages have only one per row; see the top of minimal.css). The search
 // field gets the same placeholder on both pages, and on both the satellite map's
 // menu box is gone (the map does not work on dsl.sk, so every design hides it).
-// The pager buttons and the login link are the design's own additions: they are
-// removed before the comparison, which brings back the site's links they replace.
+// The pager buttons, the login link and the copy of the search results are the
+// design's own additions: they are removed before the comparison, which brings
+// back the site's markup they replace.
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { after, before, test } from 'node:test';
@@ -24,11 +25,11 @@ before(async () => ({ browser: stylus } = await launch({ extension: false })));
 after(() => browser.close());
 after(() => stylus.close());
 
-for (const name of ['home', 'forum', 'prices', 'speedmeter', 'googlemeter', 'speedResult']) {
+for (const name of ['home', 'forum', 'prices', 'speedmeter', 'googlemeter', 'speedResult', 'search']) {
   test(`${name} looks exactly as with the Stylus theme`, async () => {
     await setSettings(browser, id, { design: 'minimal', theme: 'light' });
     const page = await openFixture(browser, name);
-    await page.evaluate(() => document.querySelectorAll('.bdsl-pager, .bdsl-login').forEach((added) => added.remove()));
+    await page.evaluate(() => document.querySelectorAll('.bdsl-pager, .bdsl-login, .bdsl-search').forEach((added) => added.remove()));
     const height = await page.evaluate(() => Math.min(900, document.querySelector('.bdsl-ads').getBoundingClientRect().top));
     const actual = await page.screenshot({ clip: { x: 0, y: 0, width: 1440, height } });
     await page.close();
