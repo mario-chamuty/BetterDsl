@@ -2,6 +2,7 @@
 // from the fixtures; their images load from the live site.
 // usage: npm run screenshots
 import { mkdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { launch, openFixture, setSettings } from './helpers.mjs';
 
 const dir = new URL('../docs/screenshots/', import.meta.url);
@@ -16,7 +17,7 @@ for (const [file, settings] of [
 ]) {
   await setSettings(browser, id, settings);
   const page = await openFixture(browser, 'home', { width: 1280, height: 800, images: true });
-  await page.screenshot({ path: new URL(file, dir).pathname });
+  await page.screenshot({ path: fileURLToPath(new URL(file, dir)) });
   await page.close();
   console.log(`docs/screenshots/${file}`);
 }
@@ -30,7 +31,7 @@ const clip = await article.evaluate(() => {
   const top = rows[5].getBoundingClientRect().top + scrollY - 12;
   return { x: thread.left - 12, y: top, width: thread.width + 24, height: rows[8].getBoundingClientRect().bottom + scrollY + 12 - top };
 });
-await article.screenshot({ path: new URL('hidden-comment.png', dir).pathname, clip, captureBeyondViewport: true });
+await article.screenshot({ path: fileURLToPath(new URL('hidden-comment.png', dir)), clip, captureBeyondViewport: true });
 await article.close();
 console.log('docs/screenshots/hidden-comment.png');
 
@@ -42,7 +43,7 @@ await popup.waitForFunction(() => document.querySelector('#blocked').value !== '
 // The switches slide into the stored state.
 await popup.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
 const height = await popup.evaluate(() => Math.ceil(document.body.getBoundingClientRect().height));
-await popup.screenshot({ path: new URL('popup.png', dir).pathname, clip: { x: 0, y: 0, width: 300, height } });
+await popup.screenshot({ path: fileURLToPath(new URL('popup.png', dir)), clip: { x: 0, y: 0, width: 300, height } });
 console.log('docs/screenshots/popup.png');
 
 await browser.close();

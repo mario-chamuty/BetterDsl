@@ -1,9 +1,10 @@
 // Shared setup for the browser tests: Chrome with the built extension, and dsl.sk
 // pages served from tests/fixtures/ so the tests do not depend on the live site.
 import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 
-export const EXTENSION = new URL('../dist/chrome', import.meta.url).pathname;
+export const EXTENSION = fileURLToPath(new URL('../dist/chrome', import.meta.url));
 
 // The pages the tests open (refresh with `npm run fixtures`).
 export const FIXTURES = {
@@ -43,8 +44,13 @@ export async function launch({ extension = true } = {}) {
     pipe: true,
     enableExtensions: extension,
   });
-  const id = extension ? (await browser.installExtension(EXTENSION)).id : null;
-  return { browser, id };
+  try {
+    const id = extension ? (await browser.installExtension(EXTENSION)).id : null;
+    return { browser, id };
+  } catch (error) {
+    await browser.close();
+    throw error;
+  }
 }
 
 // Replaces the stored settings, the same way the popup does: what `settings`

@@ -4,10 +4,11 @@
 // usage: FIREFOX=/path/to/firefox npm run test:firefox
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 import { fixtureUrl, serveFixtures } from './helpers.mjs';
 
-const EXTENSION = new URL('../dist/firefox', import.meta.url).pathname;
+const EXTENSION = fileURLToPath(new URL('../dist/firefox', import.meta.url));
 
 let browser;
 before(async () => {
