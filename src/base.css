@@ -49,6 +49,7 @@ html.bdsl-hide-thread #body tr.bdsl-c:is(.bdsl-blocked, .bdsl-in-blocked-thread)
 .bdsl-pager,
 .bdsl-login,
 .bdsl-latest,
+.bdsl-search,
 .bdsl-day,
 .bdsl-menu-button,
 .bdsl-menu-head,
@@ -59,5 +60,16 @@ html.bdsl-hide-thread #body tr.bdsl-c:is(.bdsl-blocked, .bdsl-in-blocked-thread)
 /* The satellite map does not work on dsl.sk itself (it loads the discontinued
    Google Maps API v2 over http://), so its menu box is hidden in every design. */
 html[class*="bdsl-design-"] #menu div:has(> div > table a[href$="/map/index.php"]) {
+  display: none !important;
+}
+
+/* Search results: every design shows the list content.js copies them into
+   (table.bdsl-search) in place of the site's loose results and their pager. */
+html[class*="bdsl-design-"] #body > table.bdsl-search {
+  display: table;
+  width: 100%;
+}
+
+html[class*="bdsl-design-"] #body:has(> table.bdsl-search) > :is(a.title, a.title ~ br, font.article_perex, font.small_notes, table:not(.bdsl-search)) {
   display: none !important;
 }

@@ -20,6 +20,8 @@ export const FIXTURES = {
   speedmeter: { path: '/speedmeter.php', file: 'speedmeter.html' },
   speedResult: { path: '/speedmeter.php?id=speed_show', file: 'speed-result.html' },
   googlemeter: { path: '/googlemeter.php', file: 'googlemeter.html' },
+  search: { path: '/search.php?action=search&keyword=optika&page=24723', file: 'search.html' },
+  searchEmpty: { path: '/search.php?action=search&keyword=qqxxzzyy', file: 'search-empty.html' },
 };
 
 const STYLESHEETS = {
