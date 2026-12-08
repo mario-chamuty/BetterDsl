@@ -1,0 +1,953 @@
+div#technet_box
+{
+  padding-top: 6px;
+  padding-bottom: 4px;
+  padding-left: 4px;
+  
+  margin-bottom: 0px;
+  
+  border: 1px solid #000000;
+
+  font-family: "Verdana","Arial";
+  font-weight: normal;  
+  text-align: left; 
+  
+  font-size: 7pt;
+  line-height: 1.5;
+  
+  color: #000000; 
+  
+  background: #ffffff;
+}
+
+div#technet_box a
+{
+  border-bottom: 0px;
+  text-decoration: none;
+  color: #000000;
+}
+
+div#technet_box a:visited
+{
+  color: #a0a0a0;
+}
+
+.ad_font
+{
+  font-size: 7pt;
+  font-weight: normal;
+  font-family: Verdana,"Trebuchet MS";
+}
+
+div#map
+{
+	border: 2px solid #0000ff;
+	position: relative;
+	overflow: hidden;
+	
+	padding: 0px;
+	
+  margin-bottom: 16px;
+}
+
+div#map a:visited, div#map a:link
+{
+	font-family: Arial;
+	position: absolute;
+	text-decoration: none;
+	overflow: hidden;
+	padding: 2px;
+	font-size: 7pt;
+	text-align: left;
+	border: 1px solid #666;
+	color: #000000;
+}
+
+div#bg
+{
+  width: 800px;  
+  
+  margin-left: 0px;  
+  
+  padding-top: 0px;
+  padding-bottom: 0px;
+  padding-left: 0px;
+  padding-right: 8px;      
+  
+  background: #ffffff;   
+  
+  border-right: 1px solid #404040;
+}
+
+div#poll
+{
+  padding-left: 8px;
+  padding-top: 4px;
+  padding-right: 4px;
+  padding-bottom: 8px;
+  
+  background: #ffffd0;
+  
+  border: 1px solid #803000;
+  
+  font-family: Arial;
+  font-size: 8pt;
+}
+
+div#poll .question
+{
+  font-weight: bold;
+}
+
+div#poll td.answer , a.answer
+{
+  font-family: Arial;
+  font-size: 8pt;
+}
+
+div#header
+{
+  padding-top: 2px;
+  padding-bottom: 0px;
+}
+
+div#header .header_info_text
+{
+  font-size: 7pt;
+  font-family: Verdana;
+  
+  background: #ffffff;
+}
+
+div#header .top_link
+{
+  font-size: 7pt;
+  font-family: Arial;
+  
+  color: #000000;
+  background: #ffffff;
+}
+
+div#header a.top_link
+{
+  text-decoration: none;
+}
+
+div#body
+{
+  font-size: 9pt;
+  
+  padding-top: 16px;
+  padding-bottom: 12px;
+  padding-left: 16px;
+  padding-right: 4px;
+  
+  background: #ffffff;
+  
+  font-family: "Arial";
+  
+  border: 0px solid;
+} 
+
+div#body IMG.img1
+{
+  border: 1px solid #000000;
+}
+
+div#body IMG.img2
+{
+  border: 0px;
+}
+
+div#body .article_perex
+{
+  font-family: "Verdana";
+  font-size: 10pt;
+}
+
+div#body .article_body
+{
+  font-family: "Verdana";
+  font-size: 10pt;
+}
+
+div#body a
+{
+  color: #000000;
+  text-decoration: none;
+  border-bottom: 1px solid #000000;
+}  
+
+div#body a.img1
+{
+  color: #000000;
+  text-decoration: none;
+  border-bottom: 0px solid #000000;  
+}  
+
+div#body a:hover
+{
+  border-bottom: 0px solid #000000;
+}             
+
+div#body td
+{
+  font-size: 9pt;
+  
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+
+div#body a.small_program_link
+{
+  color: #000000;
+  font-weight: normal;
+  font-size: 7pt;
+  border-bottom: 2px solid #000000;
+}  
+
+div#body td.forum_date
+{
+  font-size: 8pt;
+}
+
+div#body .programs_title
+{
+  font-size: 11pt;
+  font-weight: bold;
+}
+
+div#body .small_notes
+{
+  font-size: 7pt;
+  font-weight: normal;
+}
+
+div#body .title_day
+{
+  font-family: "Arial";
+  font-size: 14pt;         
+  font-weight: bold;
+  
+  border-bottom: 2px solid #000000;
+}      
+
+div#body .page_title
+{
+  font-family: "Arial";
+  font-size: 18pt;         
+  font-weight: bold;
+}
+    
+div#body .title
+{
+  font-family: "Arial";
+  font-size: 13pt;         
+  font-weight: bold;  
+  
+  border-bottom: 2px solid #000000;
+}    
+
+div#body a.title a.title_day
+{
+  border-bottom: 2px solid #000000;
+  text-decoration: none;
+}
+
+div#body a.title:hover a.title_day:hover
+{
+  border-bottom: 0px;
+}
+
+div#body a.prov_link
+{  
+  font-family: "Verdana";
+  font-size: 8pt;   
+  
+  font-weight: bold;
+  
+  color: #0000ff; 
+  border-bottom: 1px solid #0000ff; 
+  
+  text-decoration: none;
+}   
+
+div#body a.prog_link
+{  
+  font-family: "Verdana";
+  font-size: 7pt;   
+  
+  font-weight: normal;
+  
+  color: #000000; 
+  
+  text-decoration: none;
+}           
+
+
+div#article_menu
+{
+  padding-left: 0px;
+  padding-top: 0px;
+  
+  font-size: 8px;
+  font-family: ms sans serif, geneva, helvetica;
+}
+
+div#article_menu td
+{
+  padding-bottom: 4px;
+  
+  font-size: 8px;
+  font-family: ms sans serif, geneva, helvetica;
+}
+
+
+div#article_menu a
+{
+  text-decoration: none;
+  border-bottom: 0px;
+}
+
+
+div#articles td
+{  
+  font-family: "Verdana";
+  font-size: 7pt;        
+  text-align: left;
+          
+  padding-top: 1px;
+  padding-bottom: 1px;
+  padding-left: 1px;
+  padding-right: 1px;         
+  
+  border-bottom: 1px solid #a0a0a0;
+}
+
+
+div#articles .more_link
+{  
+  font-family: "Verdana";
+  font-size: 8pt;   
+  
+  margin-top: 8px;        
+  margin-bottom: 8px;
+  
+  color: #a0a0a0;   
+}  
+
+div#articles a.readed
+{  
+  font-family: "Verdana";
+  font-size: 7pt;   
+  
+  border-bottom: none; 
+  
+  color: #a0a0a0;   
+}  
+
+div#articles a.unread
+{  
+  font-family: "Verdana";
+  font-size: 7pt;   
+  
+  border-bottom: none;     
+} 
+
+div#articles th
+{  
+  font-family: "Verdana";
+  font-size: 7pt;        
+          
+  padding-top: 1px;
+  padding-bottom: 1px;
+  padding-left: 1px;
+  padding-right: 1px;  
+  
+  font-weight: normal;       
+}      
+
+div#articles td.readed
+{  
+  font-size: 7pt;
+  color: #a0a0a0;
+}    
+
+div#articles td.unread
+{  
+  font-size: 7pt;
+} 
+
+div#articles td.unread_center
+{  
+  font-size: 7pt;
+  text-align: center;
+}              
+
+
+div#articles_menu
+{
+  border-left: 1px solid #c0c0c0;
+}
+
+div#articles_menu td
+{
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 6px;
+  padding-right: 6px;  
+  
+  border-right: 1px solid #c0c0c0;        
+  border-top: 1px solid #c0c0c0;
+  
+  vertical-align: bottom;  
+}
+
+div#articles_menu td.title_active
+{
+  border-bottom: 0px;
+  background: #ffff90;
+ 
+  font-size: 10pt;
+  font-weight: bold;
+}
+
+div#articles_menu td.title
+{
+  background: #ffffff;
+  font-size: 9pt;
+  font-weight: normal;
+  border-bottom: 0px;
+}
+
+div#articles_menu td.title_small
+{
+  background: #ffffff;
+  
+  font-size: 8pt;
+  font-weight: normal;
+}      
+
+div#articles_menu a.title
+{
+  border-bottom: 0px;
+}
+
+div#articles_menu a.title:hover
+{
+  border-bottom: 2px solid #000000;
+}
+
+
+div#articles
+{
+  font-family: "Verdana";
+  font-size: 7pt;
+  
+  padding-top: 10px;
+  padding-bottom: 0px;
+  padding-left: 4px;
+  padding-right: 4px;
+
+  border-left: 1px solid #c0c0c0;        
+  border-right: 1px solid #c0c0c0;
+  border-top: 1px solid #c0c0c0;
+  border-bottom: 1px solid #c0c0c0;
+  
+  background: #ffff90;
+}             
+
+div#body .entry_info
+{
+  font-family: "Arial";
+  font-size: 8pt;         
+  font-weight: normal;
+}   
+
+div#body .entry_link
+{
+  font-family: "Verdana";
+  font-size: 7pt;         
+  font-weight: normal;
+}          
+
+
+
+div#reklama
+{
+  padding-top: 5px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  
+  border-left: 1px solid #000000;        
+  border-right: 1px solid #000000;
+  border-top: 1px solid #000000;
+  border-bottom: 1px solid #000000;
+  
+  text-align: center;
+  vertical-align: middle;
+  
+  width: 478px;
+  height: 70px;
+}
+
+div#news_frame
+{
+  padding-left: 10px;
+  padding-right: 10px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  
+  border-left: 1px solid #c0c0c0;        
+  border-right: 1px solid #c0c0c0;
+  border-top: 1px solid #c0c0c0;
+  border-bottom: 1px solid #c0c0c0;
+  
+  background: #ffffff;
+  
+}
+
+div#top
+{
+  border-top: 1px solid #c0c0c0;
+  border-bottom: 1px solid #c0c0c0;       
+}    
+
+div#reklama td
+{
+  font-family: "Verdana";
+  font-size: 7pt;         
+}         
+
+div#menu
+{             
+  vertical-align: middle;
+  
+  padding-top: 16px;
+  
+  padding-right: 12px;
+  padding-left: 4px;
+  
+  background: url(/images/design/menu_bg.gif) repeat right;
+} 
+
+div#title_bar
+{
+  padding-top: 4px;
+  padding-bottom: 0px;
+  
+  border-bottom: 1px solid #808080;  
+}       
+
+div#title_bar td
+{
+  font-family: "Verdana";
+  font-size: 8pt;
+  
+  padding-left: 2px;
+  padding-right: 2px;
+  padding-top: 1px;
+  padding-bottom: 1px;
+  
+  background: #ffffff; 
+}               
+
+div#reklama
+{
+  font-family: "Verdana";
+  font-size: 7pt;
+}      
+
+div#menu td
+{
+  font-family: "Verdana";
+  font-size: 8pt;
+  
+  padding-left: 8px;
+  padding-right: 5px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+div#menu td.article_menu_line
+{
+  padding-top: 4px;
+  padding-bottom: 4px;
+  
+  padding-left: 16px;
+  
+  font-family: "Verdana";
+  font-size: 8pt;
+}
+
+div#menu a.article_menu_line
+{  
+  border-bottom: 1px solid #000000;
+  font-size: 8pt;
+}
+
+div#menu td.menu_line
+{
+  padding-left: 16px;
+  
+  font-family: "Verdana";
+}
+
+div#menu a.menu_line
+{  
+  border-bottom: 1px solid #000000;
+}
+
+div#menu a.menu_line_selected
+{  
+  border-bottom: 2px solid #000000;
+}
+
+div#menu td.menu_header
+{
+  font-family: "Arial";
+  font-size: 9pt;
+  
+  font-weight: bold;
+  
+  color: #ffffff;
+  
+  padding-left: 2px;
+  padding-right: 5px;
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+
+
+div#menu a
+{
+  color: #000000;
+  
+  text-decoration: none;
+  font-weight: normal;
+}
+
+div#menu a:hover
+{
+  color: #000000;
+  
+  text-decoration: underline;
+}       
+
+div#menu a.s1,a.s1:hover
+{
+  font-weight: bold;
+} 
+
+div#menu a.s3
+{
+  font-weight: bold;
+}        
+
+div#menu a.s2
+{
+  color: #ff0000;
+  border-color: #ff0000;
+} 
+
+div#menu a.s2:hover
+{
+  color: #00c000;
+  border-color: #00c000;
+}             
+
+div#news .news_title
+{
+  font-family: "Verdana";
+  font-size: 8pt;
+  font-weight: bold;
+}
+
+div#news
+{
+  font-family: "Verdana";
+  font-size: 7pt;
+  
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 4px;
+  padding-right: 6px;
+} 
+
+div#menu td.menu_new
+{
+  background: #8080c0; 
+}       
+
+div#menu a.s4
+{
+  color: #ffffff;
+  border-bottom: 0px;
+} 
+
+div#menu a.s5
+{
+  color: #ffffff;
+  border-bottom: 0px;
+  font-weight: bold;
+}            
+
+div#news a
+{
+  color: #000000;
+  text-decoration: none;
+  font-weight: normal;        
+}       
+
+       
+
+div#articles td
+{
+  font-size: 8pt;
+  padding-top: 0px;
+  padding-bottom: 0px;
+}        
+
+
+div#footer
+{
+  margin-top: 0px;
+  
+  padding-bottom: 4px;
+  padding-top: 4px;
+  
+  border-top: 1px dotted #000000;
+  font-family: "Verdana";
+  font-size: 7pt;
+}  
+
+div#footer a
+{
+  color: #0000ff;   
+}
+
+div#footer td 
+{
+  padding-top: 0px;
+  font-size: 7pt;
+  color: #000000;        
+}
+
+div#news_box a.live_news, div#news_box a.live_news:visited 
+{
+  color: #ff0000;
+  font-size: 110%;
+}
+
+div#news_box
+{
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 8px;
+  
+  margin-bottom: 0px;
+  
+  border: 2px solid #0000a0;
+
+  font-family: "Verdana","Arial";
+  font-weight: normal;  
+  text-align: left; 
+  
+  font-size: 80%;
+  line-height: 1.5;
+  
+  color: #000000; 
+  
+  background: #ffffff;
+}
+
+div#news_box a
+{
+  border-bottom: 0px;
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+div#news_box a:visited
+{
+  color: #a0a0a0;
+}
+
+div#body .box_title
+{
+  font-size: 9pt;
+  font-weight: bold;
+  border-bottom: 0px; 
+}
+
+div#body a.box_title
+{
+  font-size: 9pt;
+  font-weight: bold;
+  
+  border-bottom: 0px; 
+  text-decoration: none;
+}
+
+div#body a.small_box_title
+{
+  font-size: 8pt;
+  font-weight: bold;
+  
+  border-bottom: 0px; 
+  text-decoration: none;
+}
+
+div#ad_box
+{
+  padding-top: 2px;
+  padding-bottom: 3px;
+  padding-left: 4px;
+  padding-right: 1px;
+  
+  margin-bottom: 16px;
+  
+  border: 2px solid #007000;
+
+  font-family: "Arial","Trebuchet MS";
+  font-weight: normal;  
+  text-align: left; 
+  
+  font-size: 8pt;
+  line-height: 1.5;
+  
+  color: #000000; 
+  background: #D0FFB0;
+}
+
+div#ad_box a
+{
+  border-bottom: 0px;
+  text-decoration: underline;
+}
+
+div#ad_box a:hover
+{
+  text-decoration: none;
+}
+
+div#list_articles
+{
+  padding-top: 3px;
+  padding-bottom: 6px;
+  padding-left: 4px;
+  
+  margin-bottom: 16px;
+  
+  border: 2px solid #000080;
+  
+  background: #c0d0ff;
+}
+
+
+
+div#list_articles td
+{
+  font-size: 8pt;
+  padding-top: 0px;
+  padding-bottom: 2px;
+}
+
+div#list_articles a:hover
+{
+  border-bottom: 2px solid #000000;
+}
+
+div#info_table td
+{
+  font-size: 8pt;
+  font-family: Arial;
+}   
+
+
+
+span.tag_empty
+{
+  background-color: white;
+  padding-left: 3px;
+  padding-right: 3px;
+}
+
+span.tag_unselected
+{
+  padding: 1px;         
+  background-color: #F0F0FF;
+  
+  font-family: "Verdana"; 
+  font-size: 8pt;      
+}
+
+span.tag_over
+{
+  padding: 1px;         
+  background-color: #E0E0FF;
+  
+  font-family: "Verdana"; 
+  font-size: 8pt;      
+}
+
+span.tag_selected
+{
+  padding: 1px;         
+  background-color: #C0D0FF;
+  
+  font-family: "Verdana"; 
+  font-size: 8pt;      
+}
+
+div#body a.tag_unselected,div#body a.tag_selected,div#body a.tag_over
+{
+  color: black;  
+  text-decoration: none;
+  border-bottom: 0px;  
+  
+  font-family: "Verdana"; 
+  font-size: 8pt;                
+}
+
+div#body span.tag_sel_unselected,div#body span.tag_sel_selected,div#body span.tag_sel_over
+{
+  font-weight: normal;
+  color: blue;  
+  text-decoration: none;
+  border-bottom: 0px;
+  padding: 1px;   
+  
+  font-family: "Verdana"; 
+  font-size: 8pt;     
+}  
+
+a.tags_unselected
+{
+  visibility: hidden;
+}
+
+div#body a.tags_selected
+{     
+  font-weight: bold;
+  color: black;
+  background-color: #C0D0FF;
+  text-decoration: none;
+  border-bottom: 0px;
+  padding: 2px;
+  
+  font-family: "Verdana"; 
+  font-size: 9pt;       
+} 
+
+.tags_label
+{     
+  font-weight: bold;
+  color: black;      
+  text-decoration: none;
+  padding: 1px;
+  
+  font-family: "Verdana"; 
+  font-size: 8pt;       
+}            

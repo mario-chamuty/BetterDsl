@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="sk">
+  <head>
+    <meta charset="utf-8" />
+    <title>BetterDsl</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="../../icons/icon32.png" width="24" height="24" alt="" />
+      <h1>BetterDsl</h1>
+      <input type="checkbox" id="enabled" role="switch" aria-label="Zapnúť BetterDsl" title="Zapnúť / vypnúť BetterDsl" />
+    </header>
+
+    <fieldset id="options">
+      <section>
+        <h2><label for="design">Dizajn</label></h2>
+        <select id="design">
+          <option value="modern">Moderný</option>
+          <option value="minimal">Minimalistický</option>
+        </select>
+        <label class="switch" id="wide-articles-row">
+          <span>
+            <strong>Články na celú šírku</strong>
+            <small>Len v dizajne Moderný</small>
+          </span>
+          <input type="checkbox" id="wide-articles" role="switch" />
+        </label>
+      </section>
+
+      <section>
+        <h2 id="theme-label">Téma</h2>
+        <div class="segmented" role="radiogroup" aria-labelledby="theme-label">
+          <label><input type="radio" name="theme" value="auto" /><span>Systémová</span></label>
+          <label><input type="radio" name="theme" value="light" /><span>Svetlá</span></label>
+          <label><input type="radio" name="theme" value="dark" /><span>Tmavá</span></label>
+        </div>
+      </section>
+
+      <section>
+        <label class="switch">
+          <span>
+            <strong>Skrývať komentáre</strong>
+          </span>
+          <input type="checkbox" id="hide-comments" role="switch" />
+        </label>
+
+        <fieldset id="hiding">
+          <div class="segmented" role="radiogroup" aria-label="Spôsob skrytia">
+            <label><input type="radio" name="hide-mode" value="collapse" /><span>Zbaliť</span></label>
+            <label><input type="radio" name="hide-mode" value="thread" /><span>Skryť aj odpovede</span></label>
+          </div>
+          <p class="hint" data-mode="collapse">Ostane riadok s menom, dá sa rozbaliť.</p>
+          <p class="hint" data-mode="thread">Zmizne komentár aj všetky odpovede naň.</p>
+
+          <label class="field-label" for="blocked">Mená a aliasy</label>
+          <textarea id="blocked" rows="3" spellcheck="false" autocomplete="off" aria-describedby="blocked-hint blocked-errors"></textarea>
+          <p id="blocked-errors" class="error" aria-live="polite"></p>
+          <p class="hint" id="blocked-hint">
+            Jedno na riadok, stačí časť mena. Regulárny výraz medzi lomkami: <code>/^Berg$/</code>
+          </p>
+        </fieldset>
+      </section>
+    </fieldset>
+
+    <script src="../shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "BetterDsl",
+  "version": "1.0.0",
+  "description": "Moderný vzhľad pre DSL.sk: výber dizajnu, tmavý režim, celá šírka a skrývanie komentárov podľa mena alebo regulárneho výrazu.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "BetterDsl",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.dsl.sk/*"
+      ],
+      "exclude_matches": [
+        "*://*.dsl.sk/map/*"
+      ],
+      "css": [
+        "src/base.css",
+        "src/designs/modern.css",
+        "src/designs/minimal.css"
+      ],
+      "js": [
+        "src/shared.js",
+        "src/content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{28c082ba-53ad-433a-909d-a35a9ea04e07}",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}

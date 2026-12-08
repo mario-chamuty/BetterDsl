@@ -1,0 +1,2133 @@
+/*
+ * Design "Moderný" (BetterDsl's own). Every rule is nested under
+ * html.bdsl-design-modern, so it only applies while this design is selected.
+ *
+ * The site is a table layout with inline styles, bgcolor attributes and no
+ * DOCTYPE (quirks mode), so declarations need !important to beat the inline
+ * styles, and fonts are set on tables explicitly because quirks-mode tables
+ * do not inherit them from body.
+ */
+
+html.bdsl-design-modern {
+  /* ---------- theme ---------- */
+
+  & {
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, sans-serif;
+    --bg: light-dark(#f2f3f5, #0e1014);
+    --surface: light-dark(#ffffff, #171a21);
+    --surface-2: light-dark(#f5f6f8, #1f232c);
+    --line: light-dark(#e2e5ea, #2a2f3a);
+    --text: light-dark(#1b1f2a, #e3e6ec);
+    --text-2: light-dark(#394050, #c4c9d3);
+    --muted: light-dark(#5e6675, #949cab);
+    --visited: light-dark(#8a909b, #7b8290);
+    --accent: light-dark(#3341b8, #9da8ff);
+    --accent-soft: light-dark(#eaecfb, #252a4a);
+    --on-accent: light-dark(#ffffff, #10132a);
+    --good: light-dark(#1d8a4b, #4cc38a);
+    --thread: light-dark(#d5d9e0, #2e3440);
+    --radius: 12px;
+    --indent: 22px;
+    --read: 52rem;
+  }
+
+  &,
+  body {
+    background: var(--bg) !important;
+  }
+
+  body {
+    margin: 0 !important;
+    color: var(--text) !important;
+    font: 16px/1.55 var(--font) !important;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  table {
+    font: inherit !important;
+    color: inherit !important;
+  }
+
+  #bg *:not(pre, code, kbd, samp, tt) {
+    font-family: var(--font) !important;
+  }
+
+  #bg td,
+  #bg th {
+    font-size: inherit !important;
+    line-height: inherit !important;
+  }
+
+  /* Hard-coded light table backgrounds (bgcolor on table/tr/td, inline styles)
+     would leave light text on a light cell in dark mode, so they all follow the
+     theme; the few meaningful ones are restyled further down. */
+  #bg :is(table, tr, td, th)[bgcolor],
+  #bg td[style*="background"] {
+    background-color: transparent !important;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+  }
+
+  /* ---------- page frame ---------- */
+
+  body > table,
+  body > table > tbody,
+  body > table > tbody > tr,
+  body > table > tbody > tr > td:first-child {
+    display: block !important;
+    width: auto !important;
+    padding: 0 !important;
+  }
+
+  /* Empty right-hand column; its ad slot is moved above the footer by content.js. */
+  body > table > tbody > tr > td + td {
+    display: none !important;
+  }
+
+  #bg {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    width: auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  /* #header and #title_bar share grid row 1 and together form the top bar. */
+  #header,
+  #title_bar {
+    grid-row: 1;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--line) !important;
+    background: var(--surface) !important;
+  }
+
+  #header {
+    grid-column: 1;
+    padding: 10px 24px !important;
+  }
+
+  #header table {
+    border-collapse: collapse !important;
+  }
+
+  #header td {
+    padding: 0 !important;
+  }
+
+  #header tr + tr,
+  #header td:not(:first-child),
+  #header td[rowspan] br,
+  #header img[src*="small_logo"] {
+    display: none !important;
+  }
+
+  #header img[src*="DSL_9.png"] {
+    display: block !important;
+    width: auto !important;
+    height: 34px !important;
+  }
+
+  /* Logo and small icons are drawn on opaque white. Light: multiply drops the
+     white. Dark: invert (hue kept) and screen drops the now-black background. */
+  #header img[src*="DSL_9.png"],
+  #title_bar img[src*="log_in"],
+  #body img[src*="feedback_"] {
+    mix-blend-mode: multiply;
+  }
+
+  &.bdsl-dark :is(#header img[src*="DSL_9.png"], #title_bar img[src*="log_in"], #body img[src*="feedback_"]) {
+    filter: invert(1) hue-rotate(180deg);
+    mix-blend-mode: screen;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:not(.bdsl-light) :is(#header img[src*="DSL_9.png"], #title_bar img[src*="log_in"], #body img[src*="feedback_"]) {
+      filter: invert(1) hue-rotate(180deg);
+      mix-blend-mode: screen;
+    }
+  }
+
+  #title_bar {
+    grid-column: 2;
+    justify-content: flex-end;
+    padding: 0 24px !important;
+  }
+
+  #title_bar table,
+  #title_bar tbody,
+  #title_bar tr {
+    display: flex !important;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+    width: auto !important;
+    background: transparent !important;
+  }
+
+  #title_bar td {
+    padding: 0 !important;
+    background: transparent !important;
+    font-size: 14px !important;
+    color: var(--muted) !important;
+  }
+
+  #title_bar td:first-child {
+    order: 2;
+  }
+
+  #title_bar td b {
+    color: var(--text) !important;
+    font-weight: 600 !important;
+  }
+
+  #title_bar a {
+    color: var(--accent) !important;
+  }
+
+  #title_bar a[href*="rss"],
+  #title_bar img[src*="x.gif"] {
+    display: none !important;
+  }
+
+  #title_bar img[src*="log_in"] {
+    vertical-align: -1px;
+  }
+
+  /* Logged out: a "Prihlásiť sa" button (content.js); the site's plain
+     "neprihlásený" and its icon-only link give way to it. */
+  #title_bar td:has(> .bdsl-login) {
+    font-size: 0 !important;
+  }
+
+  #title_bar a:has(> img[src*="log_in"]):has(+ .bdsl-login),
+  #title_bar .bdsl-login > :is(.bdsl-login-state, img) {
+    display: none;
+  }
+
+  #title_bar .bdsl-login {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 15px 7px 12px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--on-accent) !important;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  #title_bar .bdsl-login::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='5.5' r='2.8'/%3E%3Cpath d='M2.8 14c.6-2.8 2.7-4.4 5.2-4.4s4.6 1.6 5.2 4.4'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  #title_bar .bdsl-login:hover {
+    filter: brightness(1.08);
+  }
+
+  #title_bar .bdsl-login:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Main two-column grid: sidebar + content. */
+  #bg > table {
+    grid-column: 1 / -1;
+    display: grid !important;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 28px;
+    width: auto !important;
+    padding: 28px 24px 40px !important;
+    box-sizing: border-box;
+  }
+
+  #bg > table > tbody,
+  #bg > table > tbody > tr {
+    display: contents !important;
+  }
+
+  #bg > table > tbody > tr > td {
+    display: block !important;
+    width: auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+  #bg > table > tbody > tr:last-child > td:only-child {
+    display: none !important;
+  }
+
+  #footer {
+    grid-column: 1 / -1;
+    padding: 20px 24px 28px !important;
+    border-top: 1px solid var(--line) !important;
+    background: var(--surface) !important;
+    color: var(--muted) !important;
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+    text-align: center;
+  }
+
+  #footer a {
+    color: var(--accent) !important;
+    text-decoration: none !important;
+  }
+
+  /* Site's cookie notice (cookieconsent library), shown until dismissed. */
+  .cc_banner-wrapper .cc_banner {
+    border-top: 1px solid var(--line) !important;
+    background: var(--surface) !important;
+    color: var(--text-2) !important;
+    font-family: var(--font) !important;
+    font-size: 14px !important;
+  }
+
+  .cc_banner-wrapper .cc_banner a {
+    color: var(--accent) !important;
+  }
+
+  .cc_banner-wrapper .cc_banner .cc_btn {
+    border-radius: 8px !important;
+    background: var(--accent) !important;
+    color: var(--on-accent) !important;
+    font-family: var(--font) !important;
+    font-weight: 600 !important;
+  }
+
+  /* ---------- ads, moved above the footer by content.js ---------- */
+
+  .bdsl-ads {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 16px;
+    padding: 20px 24px 28px;
+    border-top: 1px solid var(--line);
+  }
+
+  .bdsl-ads-label {
+    flex-basis: 100%;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .bdsl-ad :is(table, td) {
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+  /* ---------- sidebar ---------- */
+
+  #menu {
+    padding: 0 !important;
+    background: none !important;
+  }
+
+  #menu > br {
+    display: none !important;
+  }
+
+  /* Section headings ("DSL pripojenie", "Merače", ...) are the bold divs. */
+  #menu > div[style*="font-weight"] {
+    margin: 26px 0 8px !important;
+    padding: 0 12px !important;
+    background: none !important;
+    color: var(--muted) !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  #menu > div[style*="font-weight"]:first-child {
+    margin-top: 0 !important;
+  }
+
+  #menu > div:not([style*="font-weight"]) {
+    margin-top: 0 !important;
+  }
+
+  #menu > div:not([style*="font-weight"]) > div {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 5px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: var(--radius);
+    background: var(--surface) !important;
+    box-shadow: 0 1px 2px rgb(16 24 40 / 0.04);
+  }
+
+  #menu table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  #menu td {
+    padding: 0 !important;
+  }
+
+  #menu a.menu_line,
+  #menu a.menu_line_selected,
+  #menu a.article_menu_line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px !important;
+    border: 0 !important;
+    border-radius: 8px;
+    color: var(--text) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1.35 !important;
+    text-decoration: none !important;
+  }
+
+  #menu a.menu_line:hover,
+  #menu a.article_menu_line:hover {
+    background: var(--surface-2) !important;
+    color: var(--accent) !important;
+  }
+
+  #menu a.menu_line_selected {
+    background: var(--accent-soft) !important;
+    color: var(--accent) !important;
+    font-weight: 650 !important;
+  }
+
+  /* Navigation icons, picked by link target. */
+  #menu a[href]::before {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    background: var(--muted);
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+  }
+
+  #menu a[href$="/prices.php"] {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8.4V3.2a.7.7 0 0 1 .7-.7h5.2l5.1 5.1a1 1 0 0 1 0 1.4l-4.4 4.4a1 1 0 0 1-1.4 0z'/%3E%3Ccircle cx='5.6' cy='5.6' r='.9'/%3E%3C/svg%3E");
+  }
+
+  #menu a[href$="/availability.php"] {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 14.5s4.5-4.1 4.5-7.7a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.7 4.5 7.7z'/%3E%3Ccircle cx='8' cy='6.8' r='1.6'/%3E%3C/svg%3E");
+  }
+
+  #menu a[href$="/forum.php"] {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 3.5h11v7.2H7.2l-3 2.6v-2.6H2.5z'/%3E%3C/svg%3E");
+  }
+
+  #menu a[href$="/stats.php"] {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 13V9M8 13V3.5M12.5 13V6.5'/%3E%3C/svg%3E");
+  }
+
+  #menu a[href$="/speedmeter.php"] {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.6 11.8a6 6 0 1 1 10.8 0'/%3E%3Cpath d='M8 10.2l2.8-3.6'/%3E%3C/svg%3E");
+  }
+
+  #menu a[href$="/pingmeter.php"] {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 8.5h3l1.8-4.5 3.2 9 1.8-4.5h3.2'/%3E%3C/svg%3E");
+  }
+
+  #menu a[href$="/googlemeter.php"] {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='7' cy='7' r='4.3'/%3E%3Cpath d='M10.3 10.3l3.4 3.4'/%3E%3C/svg%3E");
+  }
+
+  #menu a:is([href$="/prices.php"], [href$="/availability.php"], [href$="/forum.php"], [href$="/stats.php"], [href$="/speedmeter.php"], [href$="/pingmeter.php"], [href$="/googlemeter.php"])::before {
+    content: "";
+  }
+
+  #menu a:is(:hover, .menu_line_selected)::before {
+    background: var(--accent);
+  }
+
+  /* "Speedmeter" + small "Merania" link share one cell. */
+  #menu td:has(> a + a) {
+    display: flex !important;
+    align-items: center;
+  }
+
+  #menu td:has(> a + a) > a:first-child {
+    flex: 1;
+  }
+
+  #menu td > a + a {
+    flex: none;
+    margin: 0 6px 0 4px;
+    padding: 2px 9px !important;
+    border-radius: 999px;
+    background: var(--surface-2) !important;
+    color: var(--muted) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+  }
+
+  #menu td > a + a:hover {
+    color: var(--accent) !important;
+  }
+
+  /* Top články / Top správy: multi-line titles, separated by hairlines. */
+  #menu a.article_menu_line {
+    color: var(--text-2) !important;
+    font-size: 13.5px !important;
+    font-weight: 450 !important;
+    line-height: 1.4 !important;
+    text-wrap: pretty;
+  }
+
+  #menu tr + tr > td.article_menu_line {
+    border-top: 1px solid var(--line) !important;
+  }
+
+  /* Quirks mode gives forms a 1em bottom margin. */
+  #menu form {
+    display: flex !important;
+    gap: 6px;
+    margin: 0;
+  }
+
+  #menu form input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    width: auto !important;
+    height: 36px;
+    padding-left: 32px !important;
+    background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238a909b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='7' cy='7' r='4.3'/%3E%3Cpath d='M10.3 10.3l3.4 3.4'/%3E%3C/svg%3E") 10px center / 15px no-repeat !important;
+  }
+
+  #menu form input[type="submit"] {
+    width: auto !important;
+    height: 36px;
+  }
+
+  /* ---------- content area ---------- */
+
+  #body {
+    padding: 0 !important;
+    background: transparent !important;
+    color: var(--text) !important;
+    font-size: 16px !important;
+    line-height: 1.55 !important;
+  }
+
+  #body a {
+    border-bottom: 0 !important;
+    color: var(--accent) !important;
+    text-decoration: none !important;
+  }
+
+  #body a:hover {
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+  }
+
+  #body .page_title {
+    display: block;
+    margin: 0 0 14px;
+    color: var(--text) !important;
+    font-size: clamp(26px, 2.6vw, 36px) !important;
+    font-weight: 750 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  #body .page_title + br,
+  #body .page_title + br + br,
+  #body .page_title + br + br + br {
+    display: none !important;
+  }
+
+  #body font.box_title:has(+ .bdsl-box-title) {
+    display: none !important;
+  }
+
+  #body .box_title,
+  .bdsl-box-title {
+    display: block;
+    margin: 0 0 10px;
+    color: var(--muted) !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  /* The title is a block now, so the <br> after it would only add a blank line. */
+  #body .bdsl-box-title + br {
+    display: none;
+  }
+
+  #body .small_notes {
+    color: var(--muted) !important;
+    font-size: 13px !important;
+  }
+
+  #body .small_notes a {
+    color: var(--muted) !important;
+  }
+
+  /* Form controls (search, reply form, login). */
+  #bg input[type="text"],
+  #bg input[type="password"],
+  #bg input[type="email"],
+  #bg textarea,
+  #bg select {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 8px 10px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 8px !important;
+    background: var(--bg) !important;
+    color: var(--text) !important;
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+  }
+
+  #bg textarea {
+    width: min(100%, 44rem) !important;
+    min-height: 10rem;
+  }
+
+  #bg input:focus-visible,
+  #bg textarea:focus-visible,
+  #bg select:focus-visible,
+  #bg a:focus-visible {
+    outline: 2px solid var(--accent) !important;
+    outline-offset: 2px;
+  }
+
+  #bg input[type="submit"],
+  #bg input[type="button"],
+  #bg button {
+    padding: 8px 14px !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: var(--accent) !important;
+    color: var(--on-accent) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+  }
+
+  #bg input[type="submit"]:hover,
+  #bg input[type="button"]:hover,
+  #bg button:hover {
+    filter: brightness(1.08);
+  }
+
+  /* Old-style table header and row colors (forum index, prices). */
+  #body :is(tr, td)[bgcolor="#e0e0e0" i] {
+    background-color: var(--surface-2) !important;
+    color: var(--text) !important;
+    font-weight: 600;
+  }
+
+  #body td[bgcolor="#f0f0f0" i] {
+    background-color: var(--surface) !important;
+  }
+
+  /* Tables that drew their grid with a dark bgcolor showing through cellspacing. */
+  #body table[bgcolor]:not([bgcolor="#ffffff" i]) {
+    border-collapse: collapse !important;
+  }
+
+  #body table[bgcolor]:not([bgcolor="#ffffff" i]) > tbody > tr > :is(td, th) {
+    border: 1px solid var(--line);
+  }
+
+  #body table[cellspacing="2"]:has(td[bgcolor="#f0f0f0"]) {
+    border-collapse: collapse !important;
+  }
+
+  #body table[cellspacing="2"]:has(td[bgcolor="#f0f0f0"]) td {
+    padding: 9px 12px !important;
+    border-bottom: 1px solid var(--line);
+  }
+
+  #body td.forum_date {
+    color: var(--muted) !important;
+    font-size: 14px !important;
+  }
+
+  /* ---------- homepage ---------- */
+
+  /* Latest news box; the empty ad cell next to it is moved away. */
+  #body table:has(#news_box),
+  #body table:has(#news_box) > tbody,
+  #body table:has(#news_box) > tbody > tr,
+  #body td:has(> #news_box) {
+    display: block !important;
+    width: auto !important;
+  }
+
+  #body td:has(> #news_box) + td {
+    display: none !important;
+  }
+
+  #news_box {
+    display: none !important;
+  }
+
+  /* Structured copy of the news box (content.js). Up to two columns filled top
+     to bottom, so the last item of each column can drop its divider. */
+  .bdsl-news {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 40px;
+    padding: 4px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  @media (min-width: 1100px) {
+    .bdsl-news {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(var(--rows), auto);
+      grid-auto-flow: column;
+      /* Column divider, centered in the column gap. */
+      background: linear-gradient(var(--line), var(--line)) center / 1px calc(100% - 24px) no-repeat, var(--surface);
+    }
+
+    .bdsl-ni.bdsl-col-end {
+      border-bottom: 0;
+    }
+  }
+
+  .bdsl-ni {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bdsl-ni:last-child {
+    border-bottom: 0;
+  }
+
+  #body .bdsl-news a.bdsl-nt {
+    flex: 1;
+    color: var(--text) !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+  }
+
+  #body .bdsl-news a.bdsl-nt:visited {
+    color: var(--visited) !important;
+  }
+
+  #body .bdsl-news a.bdsl-nt:hover {
+    color: var(--accent) !important;
+  }
+
+  #body .bdsl-news a.live_news {
+    color: #e5484d !important;
+  }
+
+  .bdsl-nd {
+    color: var(--muted);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  #body .bdsl-news a.bdsl-nc {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft) !important;
+    color: var(--accent) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    white-space: nowrap;
+  }
+
+  /* Speech-bubble icon in front of the comment count. */
+  .bdsl-nc::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 3.5A1.5 1.5 0 0 1 3.5 2h9A1.5 1.5 0 0 1 14 3.5v6a1.5 1.5 0 0 1-1.5 1.5H7l-3.2 2.7a.5.5 0 0 1-.8-.4V11h0A1.5 1.5 0 0 1 2 9.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 3.5A1.5 1.5 0 0 1 3.5 2h9A1.5 1.5 0 0 1 14 3.5v6a1.5 1.5 0 0 1-1.5 1.5H7l-3.2 2.7a.5.5 0 0 1-.8-.4V11h0A1.5 1.5 0 0 1 2 9.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  /* "Staršie správy >>" */
+  #body table:has(#news_box) table[align="right"] {
+    float: none !important;
+    margin: 8px 0 0 auto;
+  }
+
+  #body a.small_box_title {
+    color: var(--accent) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+  }
+
+  /* Featured story + HOT STORY. */
+  #body > table[cellspacing="8"],
+  #body > table[cellspacing="8"] > tbody {
+    display: block !important;
+    width: auto !important;
+    margin: 28px 0 0 !important;
+    border-spacing: 0 !important;
+  }
+
+  #body > table[cellspacing="8"] > tbody > tr {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 28%);
+    gap: 24px;
+    align-items: start;
+  }
+
+  #body > table[cellspacing="8"] > tbody > tr > td:first-child {
+    display: flow-root !important;
+    width: auto !important;
+    padding: 24px !important;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface) !important;
+  }
+
+  #body > table[cellspacing="8"] > tbody > tr > td:first-child > br {
+    display: none !important;
+  }
+
+  #body a.title_day {
+    display: block;
+    margin-bottom: 14px;
+    border: 0 !important;
+    color: var(--text) !important;
+    font-size: clamp(22px, 2.2vw, 30px) !important;
+    font-weight: 750 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  #body a.title_day:hover {
+    color: var(--accent) !important;
+  }
+
+  #body > table[cellspacing="8"] img[align="left"] {
+    max-width: 280px !important;
+    margin: 4px 20px 10px 0 !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 10px;
+  }
+
+  /* HOT STORY: the absolutely positioned treemap becomes a plain list. */
+  #body > table[cellspacing="8"] > tbody > tr > td:last-child {
+    display: block !important;
+    width: auto !important;
+    padding: 16px 18px !important;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface) !important;
+    text-align: left !important;
+  }
+
+  #map {
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    border: 0 !important;
+    overflow: visible !important;
+    counter-reset: hot;
+  }
+
+  #map a,
+  #map a:link,
+  #map a:visited {
+    position: static !important;
+    display: flex !important;
+    gap: 10px;
+    width: auto !important;
+    height: auto !important;
+    padding: 8px 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--line) !important;
+    background: none !important;
+    color: var(--text) !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    counter-increment: hot;
+  }
+
+  #map a:last-of-type {
+    border-bottom: 0 !important;
+  }
+
+  #map a::before {
+    content: counter(hot);
+    min-width: 1.2em;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  #map a:hover {
+    color: var(--accent) !important;
+    text-decoration: none !important;
+  }
+
+  /* Article lists: cards on the homepage, one compact list in the archives of
+     older articles and news (table.bdsl-list, marked by content.js). */
+  #body > table:has(a.title) {
+    display: block !important;
+    width: auto !important;
+    margin: 28px 0 0 !important;
+  }
+
+  #body > table:has(a.title) > tbody > tr {
+    display: contents !important;
+  }
+
+  /* Spacer cells, and the cells with the "Novšie / Staršie" links, which the
+     pager content.js adds next to the table replaces. */
+  #body > table:has(a.title) td:not(:has(> a.title)) {
+    display: none !important;
+  }
+
+  #body > table:has(a.title) td:has(> a.title) > br {
+    display: none !important;
+  }
+
+  #body > table:not(.bdsl-list):has(a.title) > tbody {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+    gap: 20px;
+  }
+
+  #body > table:not(.bdsl-list):has(a.title) td:has(> a.title) {
+    display: flow-root !important;
+    width: auto !important;
+    padding: 20px 22px !important;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface) !important;
+  }
+
+  #body a.title {
+    display: block;
+    margin-bottom: 10px;
+    border: 0 !important;
+    color: var(--text) !important;
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    text-wrap: balance;
+  }
+
+  #body a.title:hover {
+    color: var(--accent) !important;
+  }
+
+  #body a.title:visited,
+  #body a.title_day:visited {
+    color: var(--visited) !important;
+  }
+
+  #body > table:has(a.title) img[align="left"] {
+    width: 112px !important;
+    margin: 3px 16px 6px 0 !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 8px;
+  }
+
+  #body .article_perex {
+    color: var(--text-2) !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+  }
+
+  /* In cards the first .article_perex is the teaser, the second one the date. */
+  td > font.article_perex:first-of-type {
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  /* #body: .article_perex above sets the teaser size with the same id. */
+  #body td > font.article_perex ~ font.article_perex,
+  #body td > font.article_perex ~ font.small_notes {
+    color: var(--muted) !important;
+    font-size: 13px !important;
+  }
+
+  td > font.article_perex ~ font.small_notes::before {
+    content: "·";
+    margin: 0 8px;
+  }
+
+  /* The archive list: one card, a row per article with the thumbnail on the
+     left, then the title, a two-line teaser, and the date with the comments. */
+  #body > table.bdsl-list > tbody {
+    display: block !important;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  #body > table.bdsl-list td:has(> a.title) {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "title title"
+      "teaser teaser"
+      "date notes";
+    align-content: start;
+    width: auto !important;
+    padding: 18px 22px !important;
+  }
+
+  #body > table.bdsl-list td:has(> a.title):has(> :is(img[align="left"], .bdsl-day)) {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "image title title"
+      "image teaser teaser"
+      "image date notes";
+  }
+
+  #body > table.bdsl-list tr:has(> td > a.title) ~ tr > td:has(> a.title) {
+    border-top: 1px solid var(--line);
+  }
+
+  #body > table.bdsl-list td > img[align="left"] {
+    grid-area: image;
+    width: 96px !important;
+    margin: 3px 18px 0 0 !important;
+  }
+
+  #body > table.bdsl-list td > a.title {
+    grid-area: title;
+    margin-bottom: 6px;
+    font-size: 17px !important;
+  }
+
+  #body > table.bdsl-list td > font.article_perex:first-of-type {
+    display: -webkit-box;
+    grid-area: teaser;
+    margin-bottom: 8px;
+    overflow: hidden;
+    font-size: 14.5px !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  /* A teaser of two paragraphs (tag pages) runs on as one, so the clamp does
+     not end on a lone "..." line. */
+  #body > table.bdsl-list td > font.article_perex:first-of-type br {
+    display: none;
+  }
+
+  #body > table.bdsl-list td > font.article_perex ~ font.article_perex {
+    grid-area: date;
+  }
+
+  #body > table.bdsl-list td > font.small_notes {
+    grid-area: notes;
+  }
+
+  #body > table.bdsl-list td:has(> a.title):hover {
+    background: color-mix(in srgb, var(--accent-soft) 45%, transparent);
+  }
+
+  /* Day and month in place of a missing thumbnail (content.js). */
+  .bdsl-day {
+    display: flex;
+    flex-direction: column;
+    grid-area: image;
+    align-items: center;
+    justify-content: center;
+    align-self: start;
+    width: 58px;
+    height: 62px;
+    margin: 2px 18px 0 0;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    line-height: 1;
+  }
+
+  .bdsl-day-month {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .bdsl-day-num {
+    margin-top: 5px;
+    color: var(--text);
+    font-size: 23px;
+    font-weight: 750;
+  }
+
+  /* The comment count as a pill with a speech bubble. */
+  #body > table.bdsl-list td > font.small_notes::before {
+    content: none;
+  }
+
+  #body > table.bdsl-list td > font.small_notes {
+    margin-left: 12px;
+  }
+
+  #body > table.bdsl-list td > font.small_notes > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted) !important;
+  }
+
+  #body > table.bdsl-list td > font.small_notes > a::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 3.5h11v7.2H7.2l-3 2.6v-2.6H2.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  #body > table.bdsl-list td > font.small_notes > a:hover {
+    color: var(--accent) !important;
+    text-decoration: none !important;
+  }
+
+  /* "Novšie / Staršie články" ("správy" in the news archive): buttons copied by
+     content.js below the list, and above it in the archives. */
+  .bdsl-pager {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0 0;
+  }
+
+  /* The one above the archive list sits inside its table. */
+  table > .bdsl-pager {
+    margin: 0 0 16px;
+  }
+
+  #body .bdsl-pager a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: 1px solid var(--line) !important;
+    border-radius: 8px;
+    background: var(--surface);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  #body .bdsl-pager a:hover {
+    border-color: var(--accent) !important;
+    background: var(--accent-soft);
+    text-decoration: none !important;
+  }
+
+  /* "Staršie" stays on the right, also when it is the only button. */
+  .bdsl-pager .bdsl-older {
+    margin-left: auto;
+  }
+
+  .bdsl-pager .bdsl-newer::before,
+  .bdsl-pager .bdsl-older::after {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 3.5 4.5 4.5L6 12.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 3.5 4.5 4.5L6 12.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .bdsl-pager .bdsl-newer::before {
+    transform: scaleX(-1);
+  }
+
+  /* ---------- article ---------- */
+
+  /* Article, forum thread and reply pages: one centered reading column, unless
+     the popup's "Články na celú šírku" is on. Spacing comes from margins below
+     instead of the site's runs of <br>. */
+  &:not(.bdsl-wide) #body:is(:has(> font.article_body), :has(table.bdsl-thread)) {
+    max-width: var(--read);
+    margin-inline: auto !important;
+  }
+
+  #body:has(> font.article_body) > br {
+    display: none !important;
+  }
+
+  /* Bold lead paragraph that longer articles have above the tags. */
+  #body > b:has(> font.article_perex) {
+    display: block;
+    margin: 0 0 16px;
+  }
+
+  #body > b > font.article_perex {
+    color: var(--text) !important;
+    font-size: 19px !important;
+    font-weight: 600 !important;
+    line-height: 1.55 !important;
+  }
+
+  #body > table:has(img[src*="article_perex.gif"]) {
+    margin: 12px 0 28px;
+  }
+
+  #body > table:has(img[src*="article_perex.gif"]) td {
+    padding: 0 !important;
+  }
+
+  /* Ad slot floated into the article text; moved above the footer by content.js. */
+  #body > table[align="right"][style*="255px"] {
+    display: none !important;
+  }
+
+  .tags_label {
+    color: var(--muted) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+  }
+
+  span.tag_empty {
+    background: none !important;
+    padding: 0 2px !important;
+  }
+
+  span.tag_unselected,
+  span.tag_over,
+  span.tag_selected {
+    display: inline-block;
+    padding: 2px 10px !important;
+    border-radius: 999px;
+    background: var(--accent-soft) !important;
+  }
+
+  span.tag_selected {
+    outline: 1px solid var(--accent);
+  }
+
+  #body a.tag_unselected,
+  #body a.tag_over,
+  #body a.tag_selected,
+  #body span.tag_sel_unselected,
+  #body span.tag_sel_over,
+  #body span.tag_sel_selected {
+    color: var(--accent) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+  }
+
+  #body a.tags_selected {
+    padding: 2px 10px !important;
+    border-radius: 999px;
+    background: var(--accent) !important;
+    color: var(--on-accent) !important;
+    font-size: 13px !important;
+  }
+
+  /* Date line under the title, with its decorative gradient bar. */
+  img[src*="article_perex.gif"] {
+    display: none !important;
+  }
+
+  #body .article_body {
+    display: block;
+    color: var(--text) !important;
+    font-size: 18px !important;
+    line-height: 1.7 !important;
+    overflow-wrap: break-word;
+  }
+
+  #body .article_body a {
+    text-decoration: underline !important;
+    text-decoration-thickness: 1px !important;
+    text-underline-offset: 3px;
+  }
+
+  #body .article_body img,
+  .bdsl-cb img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  #body .article_body img {
+    border: 0 !important;
+    border-radius: 10px;
+  }
+
+  /* Site poll box (yellow by default). */
+  #poll {
+    border: 1px solid var(--line) !important;
+    border-radius: var(--radius);
+    background: var(--surface) !important;
+    color: var(--text) !important;
+  }
+
+  #body .article_body table {
+    max-width: 100%;
+  }
+
+  /* "Najnovšie články" */
+  #article_menu {
+    margin-top: 12px;
+    padding: 6px 18px !important;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  #article_menu table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  #article_menu tr > td:first-child {
+    display: none !important;
+  }
+
+  #article_menu td {
+    padding: 9px 0 !important;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px !important;
+  }
+
+  #article_menu tr:last-child td {
+    border-bottom: 0;
+  }
+
+  #article_menu a {
+    color: var(--text) !important;
+  }
+
+  #article_menu a:hover {
+    color: var(--accent) !important;
+  }
+
+  #article_menu a:visited {
+    color: var(--visited) !important;
+  }
+
+  /* "Najnovšie články:" and "Diskusia:" headings. */
+  #body > b:has(+ br + br + #article_menu),
+  #body > a[name="discussion"] + br + b {
+    display: block;
+    margin: 48px 0 0;
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  /* "Pridať komentár" / "Pridať nový príspevok", and the tools' "Otestuj
+     rýchlosť pripojenia" / ">> Otestovať ping". */
+  #body > a[href^="article_forum.php?action=reply"],
+  #body.bdsl-tool > a:is([href="speedmeter.php?id=speed_test"], [href="pingmeter.php?s=2"]) {
+    display: inline-block;
+    margin: 8px 0;
+    padding: 9px 16px;
+    border-radius: 8px;
+    background: var(--accent) !important;
+    color: var(--on-accent) !important;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  #body > a[href^="article_forum.php?action=reply"]:hover,
+  #body.bdsl-tool > a:is([href="speedmeter.php?id=speed_test"], [href="pingmeter.php?s=2"]):hover {
+    filter: brightness(1.08);
+    text-decoration: none !important;
+  }
+
+  /* ---------- discussions ---------- */
+
+  #body table.bdsl-thread,
+  #body table.bdsl-thread > tbody {
+    display: block !important;
+    width: auto !important;
+    border-spacing: 0 !important;
+  }
+
+  #body table.bdsl-thread {
+    margin: 14px 0 18px;
+  }
+
+  #body table.bdsl-thread > tbody > tr:not(.bdsl-c) {
+    display: none !important;
+  }
+
+  /* Rows are flat; depth comes from --d, set by content.js. The background draws
+     one vertical guide line per ancestor level. */
+  #body tr.bdsl-c {
+    display: block !important;
+    padding: 0 0 10px calc(var(--d) * var(--indent)) !important;
+    background-image: repeating-linear-gradient(
+      to right,
+      transparent 0 calc(var(--indent) / 2 - 1px),
+      var(--thread) calc(var(--indent) / 2 - 1px) calc(var(--indent) / 2 + 1px),
+      transparent calc(var(--indent) / 2 + 1px) var(--indent)
+    ) !important;
+    background-size: calc(var(--d) * var(--indent)) 100% !important;
+    background-repeat: no-repeat !important;
+  }
+
+  #body tr.bdsl-c > td:not(.bdsl-cc) {
+    display: none !important;
+  }
+
+  #body td.bdsl-cc {
+    display: block !important;
+    width: auto !important;
+    padding: 12px 16px !important;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface) !important;
+  }
+
+  /* Well-rated comments: the site paints their header green. */
+  #body td.bdsl-cc:has(> div[id^="fh_"][style*="80e080"]) {
+    border-color: var(--good);
+    box-shadow: inset 3px 0 0 var(--good);
+  }
+
+  #body div[id^="fh_"] {
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+  #body div[id^="fh_"] > font.entry_info {
+    display: none !important;
+  }
+
+  .bdsl-ch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .bdsl-av {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    /* Dark enough for the white letter at any hue (4.5:1). */
+    background: light-dark(hsl(var(--h) 45% 32%), hsl(var(--h) 40% 30%));
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .bdsl-author {
+    color: var(--text);
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+
+  .bdsl-reg {
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .bdsl-date {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .bdsl-date::before {
+    content: "·";
+    margin-right: 10px;
+  }
+
+  .bdsl-ctitle {
+    display: block;
+    margin-top: 10px;
+    color: var(--text);
+    font-size: 15.5px;
+    font-weight: 650;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .bdsl-cb > br:first-child,
+  .bdsl-cb > br:last-child {
+    display: none;
+  }
+
+  .bdsl-cb {
+    margin: 8px 0 10px;
+    color: var(--text);
+    font-size: 15.5px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  #body .bdsl-ca {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    color: var(--muted);
+  }
+
+  #body .bdsl-ca .entry_link,
+  #body .bdsl-ca a.entry_link {
+    color: var(--muted) !important;
+    font-size: 13px !important;
+  }
+
+  #body .bdsl-ca a.entry_link {
+    font-weight: 600 !important;
+  }
+
+  #body .bdsl-ca a.entry_link:hover {
+    color: var(--accent) !important;
+  }
+
+  #body .bdsl-ca span[id^="vt_"] {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  #body .bdsl-ca span[id^="vt_"] a {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 6px;
+  }
+
+  #body .bdsl-ca span[id^="vt_"] a:hover {
+    background: var(--surface-2);
+  }
+
+  /* ---------- hidden comments ---------- */
+
+  /* A collapsed comment is a slim dashed card holding only the placeholder. */
+  &.bdsl-hide-collapse #body tr.bdsl-c.bdsl-blocked:not(.bdsl-revealed) > td.bdsl-cc {
+    padding-block: 8px !important;
+    border-style: dashed;
+    background: transparent !important;
+    box-shadow: none;
+  }
+
+  &.bdsl-hide-collapse #body tr.bdsl-c.bdsl-blocked.bdsl-revealed .bdsl-note {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .bdsl-note {
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+
+  .bdsl-note-text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* A quiet pill instead of the primary button style above. */
+  #bg button.bdsl-note-toggle {
+    flex: none;
+    padding: 3px 11px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    color: var(--accent) !important;
+    font-size: 12.5px !important;
+  }
+
+  #bg button.bdsl-note-toggle:hover {
+    background: var(--accent-soft) !important;
+    filter: none;
+  }
+
+  /* ---------- login / registration ---------- */
+
+  /* Both pages are a fixed 520px table around one form cell (td.form_style),
+     with bare text labels separated by <br>. They become one centered card. */
+  #body:has(td.form_style) {
+    max-width: 440px;
+    margin-inline: auto !important;
+    text-align: center;
+  }
+
+  #body:has(input[name="password2"]) {
+    max-width: 560px;
+  }
+
+  #body:has(td.form_style) .page_title {
+    margin-bottom: 10px;
+    font-size: 30px !important;
+  }
+
+  #body table:has(> tbody > tr > td.form_style),
+  #body table:has(> tbody > tr > td.form_style) > tbody,
+  #body table:has(> tbody > tr > td.form_style) > tbody > tr {
+    display: block !important;
+    width: auto !important;
+    margin: 0 !important;
+    border-spacing: 0 !important;
+  }
+
+  #body table:has(> tbody > tr > td.form_style) {
+    margin: 24px 0 20px !important;
+  }
+
+  #body td.form_style {
+    display: block !important;
+    padding: 28px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 16px;
+    background: var(--surface) !important;
+    box-shadow: 0 1px 2px rgb(16 24 40 / 0.05), 0 12px 32px -12px rgb(16 24 40 / 0.18);
+    text-align: left;
+  }
+
+  /* The bare label text takes the form's font. */
+  #body td.form_style form {
+    margin: 0;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  #body td.form_style input:is([type="text"], [type="password"]) {
+    width: 100% !important;
+    height: 44px;
+    margin-top: 6px;
+    font-weight: 400 !important;
+  }
+
+  #body td.form_style small {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1.45;
+  }
+
+  /* Field groups are separated by runs of two or three <br>; keep one blank
+     line after each hint and after the consent checkbox. */
+  #body td.form_style :is(small + br, small + br + br + br, a + br + br + br) {
+    display: none;
+  }
+
+  #body td.form_style input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0 6px 0 0;
+    vertical-align: -3px;
+    accent-color: var(--accent);
+  }
+
+  #body td.form_style input[name="submit"] {
+    width: 100% !important;
+    height: 46px;
+    margin-top: 6px;
+    font-size: 15px !important;
+  }
+
+  /* Registration captcha: text field with a secondary "Obnoviť obrázok" button.
+     The space between them in the markup adds to the 4px margin. */
+  #body td.form_style input[name="captcha"] {
+    width: calc(100% - 160px) !important;
+  }
+
+  #body td.form_style input[name="submit2"] {
+    width: 148px !important;
+    height: 44px;
+    margin: 6px 0 0 4px;
+    border: 1px solid var(--line) !important;
+    background: var(--surface-2) !important;
+    color: var(--text) !important;
+  }
+
+  #body td.form_style input[name="submit2"] + br + br {
+    display: none;
+  }
+
+  #body td.form_style img[src*="captcha"] {
+    margin-top: 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  /* ---------- tools: Speedmeter, Pingmeter, Googlemeter ---------- */
+
+  /* A title, a few sentences and a test to start: one reading column. The
+     site's headline list above the title is hidden; content.js copies it to the
+     end of the page. */
+  #body.bdsl-tool {
+    max-width: var(--read);
+    margin-inline: auto !important;
+  }
+
+  #body.bdsl-tool > #article_menu,
+  #body.bdsl-tool > #article_menu + br {
+    display: none !important;
+  }
+
+  /* The runs of <br> after the last element; the headlines below have a margin. */
+  #body.bdsl-tool > :is(a[href="speedmeter.php?id=speed_test"], form[action="speedmeter.php"]) ~ br {
+    display: none;
+  }
+
+  .bdsl-latest {
+    display: block;
+    margin: 48px 0 0;
+  }
+
+  .bdsl-latest-title {
+    margin: 0 0 12px;
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .bdsl-latest-list {
+    margin: 0;
+    padding: 6px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    list-style: none;
+  }
+
+  .bdsl-latest-list li {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .bdsl-latest-list li:last-child {
+    border-bottom: 0;
+  }
+
+  #body .bdsl-latest-list a {
+    color: var(--text) !important;
+  }
+
+  #body .bdsl-latest-list a:hover {
+    color: var(--accent) !important;
+  }
+
+  #body .bdsl-latest-list a:visited {
+    color: var(--visited) !important;
+  }
+
+  /* Googlemeter: the address field and its button on one line. */
+  #body.bdsl-tool > form[action="googlemeter.php"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 24px;
+  }
+
+  #body.bdsl-tool > form[action="googlemeter.php"] > br {
+    display: none;
+  }
+
+  #body.bdsl-tool > form[action="googlemeter.php"] > input[type="text"] {
+    flex: 1 1 16rem;
+    min-width: 0;
+  }
+
+  /* Speedmeter result: the measured speed, inside a sentence of bare text. */
+  #body.bdsl-tool:has(> form[action="speedmeter.php"] select) > b {
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  /* Speedmeter result: the yellow "História meraní" box, a login form in a
+     table row. The row's empty <form> is what the parser left of it: the
+     fields still belong to it. */
+  #body.bdsl-tool > div[style*="#FFFF20" i] {
+    margin: 4px 0 8px;
+    padding: 16px 18px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: var(--radius);
+    background: var(--surface) !important;
+    color: var(--muted);
+    font-family: inherit !important;
+    font-size: 14px !important;
+    line-height: 1.5;
+  }
+
+  #body.bdsl-tool > div[style*="#FFFF20" i] > font {
+    color: var(--text);
+    font-size: 16px !important;
+  }
+
+  #body.bdsl-tool > div[style*="#FFFF20" i] :is(table, tbody) {
+    display: block;
+  }
+
+  #body.bdsl-tool > div[style*="#FFFF20" i] tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    margin-top: 12px;
+  }
+
+  #body.bdsl-tool > div[style*="#FFFF20" i] tr > form {
+    display: none !important;
+  }
+
+  #body.bdsl-tool > div[style*="#FFFF20" i] td {
+    padding: 0 !important;
+    color: var(--text);
+  }
+
+  #body.bdsl-tool > div[style*="#FFFF20" i] input:is([type="text"], [type="password"]) {
+    margin-left: 6px;
+  }
+
+  #body.bdsl-tool > div[style*="#FFFF20" i] + br {
+    display: none;
+  }
+
+  #body.bdsl-tool > div[style*="#FFFF20" i] input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0 0 0 4px;
+    accent-color: var(--accent);
+  }
+
+  #body.bdsl-tool > div[style*="#FFFF20" i] td a font {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+  }
+
+  /* Speedmeter result: connection type and provider, labels left of the fields. */
+  #body.bdsl-tool > form[action="speedmeter.php"] table[align="center"] {
+    margin: 12px 0 0 !important;
+    border-spacing: 0 8px;
+  }
+
+  #body.bdsl-tool > form[action="speedmeter.php"] td {
+    padding: 0 !important;
+  }
+
+  #body.bdsl-tool > form[action="speedmeter.php"] td:first-child:not([colspan]) {
+    padding-right: 14px !important;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  #body.bdsl-tool > form[action="speedmeter.php"] :is(select, input[type="text"]) {
+    width: 18rem;
+    max-width: 100%;
+  }
+
+  #body.bdsl-tool > form[action="speedmeter.php"] td[colspan] {
+    padding-top: 8px !important;
+    text-align: left;
+  }
+
+  /* ---------- narrow screens ---------- */
+
+  @media (max-width: 900px) {
+    & {
+      --indent: 12px;
+      --bar: 56px;
+    }
+
+    #bg {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    #title_bar td:last-child {
+      display: none !important;
+    }
+
+    #bg > table {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 18px 14px 32px !important;
+    }
+
+    /* The top bar stays at the top, with a menu button that opens the
+       sidebar as a drawer from the left (content.js). */
+    #header,
+    #title_bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      box-sizing: border-box;
+      height: var(--bar);
+    }
+
+    #header {
+      gap: 6px;
+      padding: 0 12px 0 8px !important;
+    }
+
+    #title_bar {
+      padding: 0 14px !important;
+    }
+
+    /* #header: the form controls' button style above is for #bg button. */
+    #header .bdsl-menu-button {
+      display: inline-grid;
+      place-items: center;
+      flex: none;
+      width: 42px;
+      height: 42px;
+      padding: 0 !important;
+      border: 0 !important;
+      border-radius: 8px !important;
+      background: transparent !important;
+      color: var(--text) !important;
+      cursor: pointer;
+    }
+
+    #header .bdsl-menu-button:hover {
+      background: var(--surface-2) !important;
+      filter: none;
+    }
+
+    .bdsl-menu-button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .bdsl-menu-button::before {
+      content: "";
+      width: 22px;
+      height: 22px;
+      background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    #header img[src*="DSL_9.png"] {
+      height: 28px !important;
+    }
+
+    /* The drawer: the full height of the screen, over the top bar too, sliding
+       in from the left over a dimmed, blurred page. Closed, it waits off screen
+       and the backdrop is transparent and lets clicks through. */
+    #bg > table > tbody > tr > td:has(> #menu) {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 80;
+      width: min(340px, 88vw) !important;
+      height: 100dvh;
+      padding: 0 14px 32px !important;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--bg) !important;
+      box-sizing: border-box;
+      box-shadow: 0 0 0 1px var(--line), 0 24px 64px rgb(0 0 0 / 0.3);
+      transform: translateX(-105%);
+      visibility: hidden;
+      transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0.32s;
+    }
+
+    &.bdsl-menu-open #bg > table > tbody > tr > td:has(> #menu) {
+      transform: none;
+      visibility: visible;
+      transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s;
+    }
+
+    /* The menu's sections rise into place one after another as it opens. */
+    #menu > div {
+      transition: opacity 0.3s ease, translate 0.3s ease;
+    }
+
+    &:not(.bdsl-menu-open) #menu > div {
+      opacity: 0;
+      translate: -12px 0;
+    }
+
+    &.bdsl-menu-open #menu > div:nth-child(n + 2) { transition-delay: 0.1s; }
+    &.bdsl-menu-open #menu > div:nth-child(n + 4) { transition-delay: 0.14s; }
+    &.bdsl-menu-open #menu > div:nth-child(n + 6) { transition-delay: 0.18s; }
+    &.bdsl-menu-open #menu > div:nth-child(n + 8) { transition-delay: 0.22s; }
+    &.bdsl-menu-open #menu > div:nth-child(n + 10) { transition-delay: 0.26s; }
+
+    .bdsl-menu-head {
+      display: flex;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--bar);
+      margin: 0 -14px 8px;
+      padding: 0 8px 0 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .bdsl-menu-title {
+      color: var(--text);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    #bg .bdsl-menu-close {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      padding: 0 !important;
+      border: 0 !important;
+      border-radius: 8px !important;
+      background: transparent !important;
+      color: var(--text) !important;
+      cursor: pointer;
+    }
+
+    #bg .bdsl-menu-close:hover {
+      background: var(--surface-2) !important;
+      filter: none;
+    }
+
+    #bg .bdsl-menu-close:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .bdsl-menu-close::before {
+      content: "";
+      width: 22px;
+      height: 22px;
+      background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    .bdsl-menu-backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgb(10 12 20 / 0.5);
+      opacity: 0;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+      transition: opacity 0.3s ease;
+    }
+
+    &.bdsl-menu-open .bdsl-menu-backdrop {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    &.bdsl-menu-open body {
+      overflow: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #bg > table > tbody > tr > td:has(> #menu),
+      #menu > div,
+      .bdsl-menu-backdrop {
+        transition: none !important;
+      }
+    }
+
+    #body > table[cellspacing="8"] > tbody > tr {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    #body > table[cellspacing="8"] img[align="left"] {
+      max-width: 40% !important;
+    }
+
+    #body td.bdsl-cc {
+      padding: 10px 12px !important;
+    }
+  }
+
+  /* Phones: in the archive list the thumbnail sits next to the title only, and
+     the date and the comments get a line each. */
+  @media (max-width: 600px) {
+    #body > table.bdsl-list td:has(> a.title) {
+      grid-template-areas:
+        "title title"
+        "teaser teaser"
+        "date date"
+        "notes notes";
+      padding: 16px !important;
+    }
+
+    #body > table.bdsl-list td:has(> a.title):has(> :is(img[align="left"], .bdsl-day)) {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas:
+        "image title"
+        "teaser teaser"
+        "date date"
+        "notes notes";
+    }
+
+    #body > table.bdsl-list td > img[align="left"] {
+      width: 64px !important;
+      margin: 3px 14px 10px 0 !important;
+    }
+
+    #body > table.bdsl-list td > font.small_notes {
+      margin: 6px 0 0;
+    }
+
+    .bdsl-day {
+      width: 48px;
+      height: 52px;
+      margin: 0 14px 8px 0;
+    }
+
+    /* Speedmeter result: each label above its field. */
+    #body.bdsl-tool > form[action="speedmeter.php"] :is(table, tbody, tr, td) {
+      display: block;
+    }
+
+    #body.bdsl-tool > form[action="speedmeter.php"] td:first-child:not([colspan]) {
+      margin: 12px 0 4px;
+    }
+  }
+}

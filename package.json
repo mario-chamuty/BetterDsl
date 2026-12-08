@@ -1,0 +1,18 @@
+{
+  "name": "betterdsl",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "./build.sh",
+    "test": "./build.sh && node --test 'tests/*.test.mjs'",
+    "test:live": "./build.sh && node tests/live-sweep.mjs",
+    "test:firefox": "./build.sh && node tests/firefox-smoke.mjs",
+    "lint": "./build.sh && web-ext lint --source-dir dist/firefox",
+    "fixtures": "node tests/fetch-fixtures.mjs",
+    "screenshots": "./build.sh && node tests/screenshots.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.0.0",
+    "web-ext": "^10.9.0"
+  }
+}

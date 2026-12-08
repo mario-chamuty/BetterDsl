@@ -1,0 +1,63 @@
+/*
+ * Rules shared by every design. The designs themselves live in src/designs/,
+ * each scoped by html.bdsl-design-<name> (set by content.js).
+ */
+
+/* Only while a design is active: color-scheme changes how the site renders
+   (form controls, quirks-mode table colors), and a disabled page must not change. */
+html[class*="bdsl-design-"] {
+  color-scheme: light dark;
+}
+
+html.bdsl-light {
+  color-scheme: light;
+}
+
+html.bdsl-dark {
+  color-scheme: dark;
+}
+
+/* Comments by blocked authors (popup: "Skrývať komentáre"). content.js marks the
+   rows; these rules are specific enough to beat any design's comment layout. */
+
+/* "Zbaliť": only the placeholder stays, until its button reveals the comment. */
+.bdsl-note {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+html.bdsl-hide-collapse #body tr.bdsl-c.bdsl-blocked > td.bdsl-cc > .bdsl-note {
+  display: flex;
+}
+
+html.bdsl-hide-collapse #body tr.bdsl-c.bdsl-blocked:not(.bdsl-revealed) > td.bdsl-cc > :not(.bdsl-note) {
+  display: none !important;
+}
+
+/* "Skryť aj odpovede": the comment and every reply below it are gone. */
+html.bdsl-hide-thread #body tr.bdsl-c:is(.bdsl-blocked, .bdsl-in-blocked-thread) {
+  display: none !important;
+}
+
+/* Elements content.js adds next to the site's own markup. Only the "modern"
+   design shows them; every other design keeps the original markup visible. */
+.bdsl-ch,
+.bdsl-ctitle,
+.bdsl-news,
+.bdsl-box-title,
+.bdsl-pager,
+.bdsl-login,
+.bdsl-latest,
+.bdsl-day,
+.bdsl-menu-button,
+.bdsl-menu-head,
+.bdsl-menu-backdrop {
+  display: none;
+}
+
+/* The satellite map does not work on dsl.sk itself (it loads the discontinued
+   Google Maps API v2 over http://), so its menu box is hidden in every design. */
+html[class*="bdsl-design-"] #menu div:has(> div > table a[href$="/map/index.php"]) {
+  display: none !important;
+}

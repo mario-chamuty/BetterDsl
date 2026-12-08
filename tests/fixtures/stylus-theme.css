@@ -1,0 +1,223 @@
+body {
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #333 !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    background-color: #eee !important;
+}
+table:first-child {
+    margin: 0 auto !important;
+    padding-left: 10px !important;
+    padding: 0 !important;
+}
+table:first-child table {
+    margin: inherit !important;
+    padding-left: inherit !important;
+    border-left: none !important;
+    background-color: inherit !important;
+}
+#bg {
+    border-right: 0 !important;
+    padding-right: 0 !important;
+    width:100% !important;
+}
+#title_bar {
+    border-bottom: solid 10px #eee !important;
+    margin-top: -10px !important;
+}
+#menu {
+    background-image: none !important;
+    padding: 10px !important;
+}
+#bg>table>tbody>tr>td:first-child {
+    border-right: solid 10px #eee !important;
+}
+#bg>table>tbody>tr:last-child {
+    display: none !important;
+}
+body>table>tbody>tr>td:last-child {
+    display: none !important;
+}
+#body>table:first-child>tbody>tr>td:last-child {
+    display: none !important;
+}
+#body>table:first-child {
+    width: 100% !important;
+}
+#menu div {
+    border: none !important;
+    background-color: #fff !important;
+    background-image: none !important;
+}
+#bg td {
+    background-image: none !important;
+}
+#menu a.menu_line {
+    text-decoration: none !important;
+    border: none !important;
+    padding: 3px 0 3px 5px !important;
+}
+#menu a.article_menu_line {
+    text-decoration: none !important;
+    border: none !important;
+}
+#menu a.menu_line:hover, #menu a.article_menu_line:hover {
+    text-decoration: underline !important;
+}
+#menu a {
+    color: #333 !important;
+}
+#menu table {
+    border-left: solid 2px #ccc !important;
+    margin-left: 15px !important;
+}
+#menu td.menu_line, #menu table td {
+    padding: 0 !important;
+}
+#footer {
+    padding-top: 5px !important;
+    border-top: solid 10px #eee !important;
+    margin-bottom: 10px !important;
+}
+#news_box {
+    border: none !important;
+    background-color: #fafafa !important;
+    padding: 10px !important;
+    border-left: solid 3px #ccc !important;
+    margin-top: 10px !important;
+}
+#news_box a {
+    color: #222 !important;
+}
+#news_box a:visited {
+    color: #C7C7C7 !important;
+}
+#news_box a {
+    text-decoration: none !important;
+}
+#news_box a:hover {
+    text-decoration: underline !important;
+}
+#menu td.article_menu_line {
+    padding-left: 5px !important;
+}
+#news_box {
+    width: calc(100% - 35px) !important;
+    margin-right: 15px !important;
+}
+td[width="340"]:has(#news_box) {
+    width: 80% !important;
+}
+#header {
+    margin-top: 10px !important;
+}
+#header img {
+    opacity: 0.6 !important;
+}
+#header img[src="/images/design/DSL_9.png"] {
+    filter: grayscale(0.5) !important;
+    opacity: 0.8 !important;
+    margin: 0 auto !important;
+    display: block !important;
+    height: 20px !important;
+    width: 80px !important;
+    margin-top: 0 !important;
+    margin-left: 0 !important;
+}
+#header td:first-child {
+    width: 100vw !important;
+}
+#header td:not(:first-child) {
+    display:none;
+}
+#header a[href="https://www.dsl.sk/index.php"]:has(img) {
+    display: block !important;
+    height: 20px !important;
+    width: 80px !important;
+    margin: 0 auto !important;
+}
+#header * {
+    background-color: transparent !important;
+}
+#header td[rowspan="2"] {
+    overflow: hidden !important;
+}
+#header td[rowspan="2"] br {
+    display: none !important;
+}
+body>table:first-child {
+    width: 100vw !important;
+    max-width: 100vw !important;
+}
+#body {
+    padding: 10px !important;
+}
+#body .title_day {
+    color: #333 !important;
+    text-decoration: none !important;
+}
+#body .title_day:hover {
+    text-decoration: underline !important;
+}
+.article_perex {
+    color: #444 !important;
+}
+#body img {
+    border: solid 1px #ddd !important;
+}
+#body .title {
+    border: none !important;
+    color: #333 !important;
+}
+#body table[cellspacing="8"] {
+    width: 100%;
+}
+#title_bar td[align="right"] {
+    padding-right: 15px !important;
+}
+#map {
+    display: none;
+}
+#likeBar {
+    display: none !important;
+}
+#body > table:last-of-type {
+    display: block !important;
+    position: relative !important;
+    height: 100% !important;
+    overflow: hidden !important;
+}
+#body > table:last-of-type::after {
+    content:" " !important;
+    width: 2px !important;
+    height: 30000px !important;
+    z-index: 3 !important;
+    display: block !important;
+    position: absolute !important;
+    left: 41px !important;
+    bottom: 1px !important;
+}
+.header_info_text {
+    display: none !important;
+}
+a[href="http://www.dsl.sk/export/rss_articles.php"] {
+    display: none !important;
+}
+img[src="/images/design/x.gif"], img[src="/images/small_logo.gif"] {
+    display: none !important;
+}
+.fb-share-button {
+    display: none !important;
+}
+table[height="66"] {
+    display: none !important;
+}
+form[action="https://www.dsl.sk/search.php"] > input[type="submit"] {
+    margin-left: -10px !important;
+    border-radius: 0 !important;
+    background-color: white !important;
+    outline: 0 !important;
+    border: 1px grey solid !important;
+    padding: 2px !important;
+}
